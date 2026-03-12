@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🙏 Happy Ram Navami 🙏</title>
+    <style>
+        /* Premium Background Aur Graphics */
+        body {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            /* Shandar Saffron aur Lal rang ka gradient background */
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Main Card ki Styling (Chamkdar aur Sundar) */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 420px;
+            width: 100%;
+            padding: 25px 20px;
+            border-radius: 20px;
+            /* Sunehre (Gold) rang ka shadow aur border */
+            box-shadow: 0px 10px 30px rgba(255, 102, 0, 0.6);
+            border: 4px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* "Jai Shri Ram" ka watermark */
+        .watermark {
+            font-size: 24px;
+            color: #ff9900;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px #fff, 0 0 10px #ffcc00;
+            letter-spacing: 2px;
+        }
+
+        /* Image Animation (Glow aur Bounce) */
+        .animated-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            border: 3px solid #ff5722;
+            box-shadow: 0px 0px 20px rgba(255, 87, 34, 0.5);
+            /* Zoom aur Glow ka continuous animation */
+            animation: pulseGlow 2.5s infinite alternate ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0% { transform: scale(0.97); box-shadow: 0px 0px 10px rgba(255, 87, 34, 0.4); }
+            100% { transform: scale(1.03); box-shadow: 0px 0px 25px rgba(255, 87, 34, 0.9); }
+        }
+
+        /* Text Styling */
+        .greeting-msg {
+            font-size: 20px;
+            color: #d32f2f;
+            font-weight: bold;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+        .sender-name {
+            font-size: 34px;
+            color: #FF4500;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 900;
+            animation: textColorChange 3s infinite alternate;
+        }
+        @keyframes textColorChange {
+            0% { color: #FF4500; }
+            100% { color: #D81B60; }
+        }
+
+        /* Input Box Styling */
+        .input-box {
+            width: 85%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #FF8C00;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+            box-shadow: inset 0px 3px 6px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #333;
+        }
+        .input-box:focus {
+            border-color: #d32f2f;
+            box-shadow: 0px 0px 10px rgba(211, 47, 47, 0.4);
+        }
+
+        /* Direct WhatsApp Button */
+        .btn-whatsapp {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 95%;
+            box-shadow: 0px 8px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s;
+            animation: bounce 2s infinite;
+        }
+        .btn-whatsapp:active {
+            transform: scale(0.95);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* Music Icon */
+        .music-indicator {
+            font-size: 12px;
+            color: #888;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lagatar chalne wala Music (Audio) -->
+    <!-- 'loop' ka matlab hai gana khatam hone par wapas shuru ho jayega -->
+    <audio id="bgMusic" loop>
+        <source src="ram-dhun.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <div class="watermark">॥ जय श्री राम ॥</div>
+
+        <!-- Aapki Download folder wali image -->
+        <img src="illustration-of-lord-rama-for-happy-ram-navami-celebration-free-vector.png" 
+             alt="Ram Navami" 
+             class="animated-image"
+             onerror="this.src='https://i.imgur.com/Qv9X2K3.png';">
+        
+        <!-- Sandesh aur Bhejne wale ka naam -->
+        <div class="greeting-msg" id="greetingMessage">
+            Aapko aur Aapke Parivar ko<br>
+            <span style="font-size: 26px; color: #ff5722;">Happy Ram Navami!</span>
+        </div>
+
+        <p style="color: #555; font-size: 15px; font-weight: bold;">
+            👇 Apna Naam Likhein Aur Direct WhatsApp Par Bhejein 👇
+        </p>
+
+        <!-- Naam Likhne ka Option -->
+        <input type="text" id="nameInput" class="input-box" placeholder="✏️ Apna Naam Yahan Likhein..." autocomplete="off">
+        
+        <!-- Direct WhatsApp Share Button -->
+        <button class="btn-whatsapp" onclick="shareDirectToWhatsApp()">
+            📱 Direct WhatsApp Par Bhejein
+        </button>
+
+        <div class="music-indicator">🎵 (Screen par touch karte hi music shuru ho jayega)</div>
+    </div>
+
+    <script>
+        // --- 1. Music Autoplay Logic ---
+        // Aajkal mobile browsers direct music play nahi hone dete, isliye pehli baar screen chune par music chalega.
+        document.body.addEventListener('click', function() {
+            let music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play();
+            }
+        });
+
+        // --- 2. URL se Naam Nikaalne ka Logic ---
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+            
+            if (senderName) {
+                let decodedName = decodeURIComponent(senderName);
+                document.getElementById('greetingMessage').innerHTML = 
+                    "<span class='sender-name'>" + decodedName + "</span> ki taraf se aapko <br><span style='font-size: 26px; color: #ff5722;'>Happy Ram Navami!</span>";
+            }
+        };
+
+        // --- 3. Direct WhatsApp Par Bhejne ka Logic ---
+        function shareDirectToWhatsApp() {
+            let userName = document.getElementById('nameInput').value.trim();
+            
+            // Agar naam nahi likha hai, toh pehle warning dega
+            if (userName === "") {
+                alert("⚠️ Kripya pehle apna naam box mein likhein!");
+                return;
+            }
+
+            // Naya link banana
+            let baseUrl = window.location.href.split('?')[0]; 
+            let newUrl = baseUrl + "?name=" + encodeURIComponent(userName);
+
+            // WhatsApp par bheje jane wala Message
+            let whatsappMessage = "🙏 *जय श्री राम* 🙏\n\n" + 
+                                  "Dekho *" + userName + "* ne aapke liye kya bheja hai! Jaldi is blue link par click karke dekho 👉 \n\n" + 
+                                  newUrl;
+
+            // Direct WhatsApp Application Open karna
+            let whatsappLink = "https://api.whatsapp.com/send?text=" + encodeURIComponent(whatsappMessage);
+            window.location.href = whatsappLink; // Yah direct app open kar dega
+        }
+    </script>
+
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : 'ad39f76168e0aae9333cf4f56785575a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/ad39f76168e0aae9333cf4f56785575a/invoke.js"></script>
+<script>
+  atOptions = {
+    'key' : 'ad39f76168e0aae9333cf4f56785575a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/ad39f76168e0aae9333cf4f56785575a/invoke.js"></script>
